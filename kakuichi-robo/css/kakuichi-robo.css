@@ -1,0 +1,533 @@
+/* 部品名の配下だけへ適用し、既存アプリのSVG・ボタン・フォームを変更しない。 */
+.kakuichi-robo {
+	display: inline-block;
+	max-width: 100%;
+	aspect-ratio: 1;
+	vertical-align: middle;
+	line-height: 0;
+}
+.kakuichi-robo[hidden] {
+	display: none !important;
+}
+.kakuichi-robo > svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	overflow: visible;
+}
+.kakuichi-robo [data-part='character'],
+.kakuichi-robo [data-part='right-arm'],
+.kakuichi-robo [data-part='mouth'] {
+	transform-box: view-box;
+}
+/* 待機・回答中は動作量を小さくし、業務画面の操作を妨げない。 */
+.kakuichi-robo[data-playing='true'][data-motion='idle'] [data-part='character'] {
+	animation: kr-float 3.6s ease-in-out infinite;
+}
+.kakuichi-robo[data-playing='true'][data-motion='speaking'] [data-part='character'] {
+	animation: kr-talk 1.4s ease-in-out infinite;
+	transform-origin: 50% 85%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='speaking'] [data-part='mouth'] {
+	animation: kr-mouth 0.7s ease-in-out infinite;
+	transform-origin: 54% 49%;
+}
+/* 肩に近い座標を軸にする。SVG自体の部品形状・ロゴは動作中も共通。 */
+.kakuichi-robo[data-playing='true'][data-motion='wave'] [data-part='right-arm'] {
+	animation: kr-wave 1.1s ease-in-out infinite;
+	transform-origin: 65% 63%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='thinking'] [data-expression='thinking'] circle {
+	animation: kr-dot 1.2s ease-in-out infinite;
+}
+.kakuichi-robo[data-playing='true'][data-motion='thinking']
+	[data-expression='thinking']
+	circle:nth-child(2) {
+	animation-delay: 0.18s;
+}
+.kakuichi-robo[data-playing='true'][data-motion='thinking']
+	[data-expression='thinking']
+	circle:nth-child(3) {
+	animation-delay: 0.36s;
+}
+.kakuichi-robo[data-playing='true'][data-motion='complete'] [data-part='character'] {
+	animation: kr-complete 0.65s ease-out 1;
+	transform-origin: 50% 86%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='error'] [data-part='character'] {
+	animation: kr-error 0.5s ease-out 1;
+}
+/* 停止は途中の変形を残さず、選択中の表情・ポーズの静止画へ戻す。 */
+/* その場歩き：左右の足・腕を交互に動かし、ロゴを反転せず小さな体重移動を加える。 */
+.kakuichi-robo[data-playing='true'][data-motion='walk'] [data-part='character'] {
+	animation: kr-walk-body 1.2s ease-in-out infinite;
+	transform-origin: 50% 88%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='walk']
+	[data-pose='normal']
+	> [data-part='left-foot'] {
+	animation: kr-step-left 1.2s ease-in-out infinite;
+	transform-box: view-box;
+	transform-origin: 43% 86%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='walk']
+	[data-pose='normal']
+	> [data-part='right-foot'] {
+	animation: kr-step-right 1.2s ease-in-out infinite;
+	transform-box: view-box;
+	transform-origin: 65% 86%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='walk']
+	[data-pose='normal']
+	> [data-part='left-arm'] {
+	animation: kr-arm-left 1.2s ease-in-out infinite;
+	transform-box: view-box;
+	transform-origin: 43% 63%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='walk']
+	[data-pose='normal']
+	> [data-part='right-arm'] {
+	animation: kr-arm-right 1.2s ease-in-out infinite;
+	transform-origin: 65% 63%;
+}
+/* 瞬きは顔の白い表示だけに適用し、ロゴや顔パネルの比率は変えない。 */
+.kakuichi-robo[data-playing='true'] [data-expression='normal'] [data-part='eyes'],
+.kakuichi-robo[data-playing='true'] [data-expression='smile'] [data-part='eyes'],
+.kakuichi-robo[data-playing='true'] [data-expression='wink'] [data-part='eyes'] {
+	animation: kr-blink 5.8s infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.kakuichi-robo[data-playing='true'][data-motion='speaking'] [data-part='mouth'] {
+	animation: kr-mouth-rich 0.65s ease-in-out infinite;
+}
+@keyframes kr-walk-body {
+	0%,
+	100% {
+		transform: translate(-9px, 0) rotate(-1.5deg);
+	}
+	25%,
+	75% {
+		transform: translate(0, -12px);
+	}
+	50% {
+		transform: translate(9px, 0) rotate(1.5deg);
+	}
+}
+@keyframes kr-step-left {
+	0%,
+	50%,
+	100% {
+		transform: translateY(0) rotate(0);
+	}
+	25% {
+		transform: translateY(-28px) rotate(-12deg);
+	}
+	75% {
+		transform: rotate(6deg);
+	}
+}
+@keyframes kr-step-right {
+	0%,
+	50%,
+	100% {
+		transform: translateY(0) rotate(0);
+	}
+	25% {
+		transform: rotate(-6deg);
+	}
+	75% {
+		transform: translateY(-28px) rotate(12deg);
+	}
+}
+@keyframes kr-arm-left {
+	0%,
+	100% {
+		transform: rotate(7deg);
+	}
+	50% {
+		transform: rotate(-7deg);
+	}
+}
+@keyframes kr-arm-right {
+	0%,
+	100% {
+		transform: rotate(-7deg);
+	}
+	50% {
+		transform: rotate(7deg);
+	}
+}
+@keyframes kr-blink {
+	0%,
+	38%,
+	42%,
+	100% {
+		transform: scaleY(1);
+	}
+	40% {
+		transform: scaleY(0.08);
+	}
+}
+@keyframes kr-mouth-rich {
+	0%,
+	100% {
+		transform: scaleY(0.65);
+	}
+	50% {
+		transform: scaleY(1.35);
+	}
+}
+.kakuichi-robo[data-playing='false'] * {
+	animation: none !important;
+}
+/* トゥーン風の急ぎ足。ロゴを反転せず、足の回転・腕振り・前傾でダッシュを表現する。 */
+.kakuichi-robo[data-playing='true'][data-motion='run'] [data-part='character'] {
+	animation: kr-run-body 0.26s ease-in-out infinite;
+	transform-origin: 50% 85%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='run']
+	[data-pose='normal']
+	> [data-part='left-foot'] {
+	animation: kr-step-left 0.26s linear infinite;
+	transform-box: view-box;
+	transform-origin: 43% 86%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='run']
+	[data-pose='normal']
+	> [data-part='right-foot'] {
+	animation: kr-step-right 0.26s linear infinite;
+	transform-box: view-box;
+	transform-origin: 65% 86%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='run'] [data-part='left-arm'] {
+	animation: kr-arm-left 0.26s linear infinite;
+	transform-box: view-box;
+	transform-origin: 43% 63%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='run'] [data-part='right-arm'] {
+	animation: kr-arm-right 0.26s linear infinite;
+	transform-origin: 65% 63%;
+}
+/* つかまれている間は宙づりの揺れと足のばたつき。部品の形状自体は変えない。 */
+.kakuichi-robo[data-playing='true'][data-motion='grabbed'] [data-part='character'] {
+	animation: kr-dangle 0.46s ease-in-out infinite;
+	transform-origin: 50% 18%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='grabbed'] [data-part='left-foot'] {
+	animation: kr-step-left 0.32s linear infinite;
+	transform-box: view-box;
+	transform-origin: 43% 85%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='grabbed'] [data-part='right-foot'] {
+	animation: kr-step-right 0.32s linear infinite;
+	transform-box: view-box;
+	transform-origin: 65% 85%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='land'] [data-part='character'] {
+	animation: kr-land 0.65s ease-out 1;
+	transform-origin: 50% 88%;
+}
+@keyframes kr-run-body {
+	0%,
+	100% {
+		transform: translateY(0) rotate(var(--kr-run-lean, -5deg));
+	}
+	50% {
+		transform: translateY(-25px) rotate(var(--kr-run-lean, -5deg));
+	}
+}
+@keyframes kr-dangle {
+	0%,
+	100% {
+		transform: translateY(-22px) rotate(-5deg);
+	}
+	50% {
+		transform: translateY(-30px) rotate(5deg);
+	}
+}
+@keyframes kr-land {
+	0% {
+		transform: translateY(-25px);
+	}
+	40% {
+		transform: translateY(4px) scaleY(0.95);
+	}
+	70% {
+		transform: translateY(-9px);
+	}
+	100% {
+		transform: translateY(0);
+	}
+}
+@keyframes kr-float {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	50% {
+		transform: translateY(-12px);
+	}
+}
+@keyframes kr-wave {
+	0%,
+	100% {
+		transform: rotate(-5deg);
+	}
+	50% {
+		transform: rotate(8deg);
+	}
+}
+@keyframes kr-dot {
+	0%,
+	100% {
+		opacity: 0.35;
+	}
+	50% {
+		opacity: 1;
+	}
+}
+@keyframes kr-talk {
+	0%,
+	100% {
+		transform: translateY(0) rotate(-0.5deg);
+	}
+	50% {
+		transform: translateY(-5px) rotate(0.5deg);
+	}
+}
+@keyframes kr-mouth {
+	0%,
+	100% {
+		transform: scaleY(0.85);
+	}
+	50% {
+		transform: scaleY(1.12);
+	}
+}
+@keyframes kr-complete {
+	0%,
+	100% {
+		transform: translateY(0);
+	}
+	45% {
+		transform: translateY(-18px) rotate(-2deg);
+	}
+}
+@keyframes kr-error {
+	0%,
+	100% {
+		transform: translateX(0);
+	}
+	25% {
+		transform: translateX(-7px);
+	}
+	70% {
+		transform: translateX(7px);
+	}
+}
+/* OS側の動きを減らす設定を最優先し、JavaScriptから開始しても動かさない。 */
+.kakuichi-robo [data-part='gaze'] {
+	transform: translate(var(--kr-look-x, 0px), var(--kr-look-y, 0px));
+}
+.kakuichi-robo [data-part='head'] {
+	transform: rotate(var(--kr-head-tilt, 0deg));
+	transform-box: view-box;
+	transform-origin: 50% 52%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='pet'] [data-part='character'] {
+	animation: kr-pet 0.65s ease-in-out infinite;
+	transform-origin: 50% 75%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='grabbed-body'] [data-part='character'] {
+	animation: kr-body-wiggle 0.35s ease-in-out infinite;
+	transform-origin: 50% 65%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='grabbed-body'] [data-part='left-foot'] {
+	animation: kr-step-left 0.25s linear infinite;
+	transform-box: view-box;
+	transform-origin: 43% 85%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='grabbed-body'] [data-part='right-foot'] {
+	animation: kr-step-right 0.25s linear infinite;
+	transform-box: view-box;
+	transform-origin: 65% 85%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='rest'] [data-part='left-foot'] {
+	animation: kr-rest-left 1.8s ease-in-out infinite;
+	transform-box: view-box;
+	transform-origin: 43% 85%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='rest'] [data-part='right-foot'] {
+	animation: kr-rest-right 1.8s ease-in-out infinite;
+	transform-box: view-box;
+	transform-origin: 65% 85%;
+}
+.kakuichi-robo[data-state='sleeping'] [data-part='eyes'],
+.kakuichi-robo[data-state='yawning'] [data-part='eyes'] {
+	transform: scaleY(0.18);
+	transform-box: fill-box;
+	transform-origin: center;
+}
+.kakuichi-robo[data-playing='true'][data-motion='sleep'] [data-part='character'] {
+	animation: kr-breathe 3.5s ease-in-out infinite;
+	transform-origin: 50% 85%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='yawn'] [data-part='mouth'] {
+	animation: kr-yawn 1.8s ease-in-out 1;
+	transform-box: view-box;
+	transform-origin: 54% 49%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='trip'] [data-part='character'] {
+	animation: kr-trip 0.65s ease-out 1;
+	transform-origin: 50% 83%;
+}
+.kakuichi-robo[data-state='shy'] [data-part='cheeks'] {
+	opacity: 1;
+}
+.kakuichi-robo[data-playing='true'][data-motion='celebrate'] [data-part='character'] {
+	animation: kr-complete 0.75s ease-out 2;
+	transform-origin: 50% 86%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='celebrate'] [data-part='left-arm'] {
+	animation: kr-clap-left 0.35s ease-in-out 5;
+	transform-box: view-box;
+	transform-origin: 45% 65%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='celebrate'] [data-part='right-arm'] {
+	animation: kr-clap-right 0.35s ease-in-out 5;
+	transform-origin: 65% 65%;
+}
+.kakuichi-robo[data-playing='false'] [data-part='gaze'],
+.kakuichi-robo[data-playing='false'] [data-part='head'] {
+	transform: none !important;
+}
+@keyframes kr-pet {
+	0%,
+	100% {
+		transform: rotate(-2deg) translateY(0);
+	}
+	50% {
+		transform: rotate(2deg) translateY(-8px);
+	}
+}
+@keyframes kr-body-wiggle {
+	0%,
+	100% {
+		transform: rotate(-7deg);
+	}
+	50% {
+		transform: rotate(7deg) translateY(-7px);
+	}
+}
+@keyframes kr-rest-left {
+	0%,
+	100% {
+		transform: rotate(-4deg);
+	}
+	50% {
+		transform: rotate(8deg);
+	}
+}
+@keyframes kr-rest-right {
+	0%,
+	100% {
+		transform: rotate(8deg);
+	}
+	50% {
+		transform: rotate(-4deg);
+	}
+}
+@keyframes kr-breathe {
+	0%,
+	100% {
+		transform: scaleY(1);
+	}
+	50% {
+		transform: scaleY(1.015) translateY(3px);
+	}
+}
+@keyframes kr-yawn {
+	0%,
+	100% {
+		transform: scaleY(0.6);
+	}
+	50% {
+		transform: scaleY(1.5);
+	}
+}
+@keyframes kr-trip {
+	0% {
+		transform: rotate(0);
+	}
+	40% {
+		transform: rotate(15deg) translateY(8px);
+	}
+	70% {
+		transform: rotate(-7deg);
+	}
+	100% {
+		transform: rotate(0);
+	}
+}
+@keyframes kr-clap-left {
+	0%,
+	100% {
+		transform: translateX(-12px);
+	}
+	50% {
+		transform: translateX(4px);
+	}
+}
+@keyframes kr-clap-right {
+	0%,
+	100% {
+		transform: translateX(12px);
+	}
+	50% {
+		transform: translateX(-4px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.kakuichi-robo * {
+		animation: none !important;
+		transition: none !important;
+	}
+	.kakuichi-robo [data-part='gaze'],
+	.kakuichi-robo [data-part='head'] {
+		transform: none !important;
+	}
+}
+@media print {
+	.kakuichi-robo * {
+		animation: none !important;
+	}
+}
+
+/* 自律移動の仕草。移動方向は前面ロゴを反転せず、小さな傾きで表現する。 */
+.kakuichi-robo[data-playing='true'][data-motion='look-around'] [data-part='head'] {
+ animation: kr-look-around 1.4s ease-in-out 1;
+ transform-origin: 50% 42%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='jump'] [data-part='character'] {
+ animation: kr-small-jump 0.9s ease-in-out 1;
+ transform-origin: 50% 88%;
+}
+.kakuichi-robo[data-playing='true'][data-motion='stretch'] [data-part='character'] {
+ animation: kr-stretch 1.5s ease-in-out 1;
+ transform-origin: 50% 88%;
+}
+@keyframes kr-look-around {
+ 0%, 100% { transform: rotate(0); }
+ 25% { transform: rotate(-5deg); }
+ 75% { transform: rotate(5deg); }
+}
+@keyframes kr-small-jump {
+ 0%, 100% { transform: translateY(0) scale(1); }
+ 18%, 80% { transform: scale(1.02, .96); }
+ 48% { transform: translateY(-145px) scale(.99, 1.01); }
+}
+@keyframes kr-stretch {
+ 0%, 100% { transform: scale(1); }
+ 45%, 65% { transform: scale(.99, 1.045); }
+}

@@ -1,0 +1,88 @@
+<%-- 共通画面終端：独立したfooter.jspを読み込み、ショートカット案内と通知領域を配置する。 --%>
+
+<%@ page pageEncoding="UTF-8" %>
+
+</main>
+
+<%-- 既存プロジェクトと同じ配置の共通フッターを読み込む。 --%>
+
+<% if (showCat) { %>
+<div class="cat-motion-controls"><button id="workhub-cat-motion" class="button secondary" type="button" hidden aria-pressed="false">tomcatの動きを停止</button></div>
+<% } %>
+<jsp:include page="/footer.jsp" />
+</div>
+<%-- 常設の案内役。JavaScript無効時も静止画と「使い方」リンクは利用できる。 --%>
+<% if (showRobo) { %>
+<aside class="platform-robo" aria-label="カクイチクンのご案内" data-page-error="<%= response.getStatus() >= 400 %>">
+	<%-- 通常はキャラクターだけを表示する。短いクリックは案内、長押しはつかむ操作に分ける。 --%>
+	<button id="robo-agent-toggle" class="robo-character-button" type="button" aria-controls="robo-agent" aria-expanded="false"
+		aria-label="カクイチクンに相談する。長押しでつかめます" title="クリックで相談・長押しでつかむ">
+		<span id="platform-robo-character">
+			<img src="<%= ctx %>/kakuichi-robo/assets/svg/front-normal.svg" width="128" height="128"
+				alt="カクイチクン" draggable="false">
+		</span>
+	</button>
+	<noscript><a href="<%= ctx %>/guide" class="platform-robo-help">使い方</a></noscript>
+	<%-- キャラクターと同じ領域内の吹き出し。ドラッグ時も相対位置を保ち、会話は画面内だけで保持する。 --%>
+	<dialog id="robo-agent" aria-labelledby="robo-agent-title">
+		<%-- 見出しと閉じる操作。非モーダルのため、業務画面へ戻る操作を妨げない。 --%>
+		<header class="robo-agent-header">
+			<div>
+				<strong id="robo-agent-title">カクイチクンのご案内</strong>
+				<small>アプリ探し・WorkHubの操作案内</small>
+			</div>
+			<button type="button" id="robo-agent-close" aria-label="案内を閉じる">×</button>
+		</header>
+		<div id="robo-agent-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="案内の会話"></div>
+		<div class="robo-agent-shortcuts" role="group" aria-label="よくあるご案内">
+			<button type="button" data-agent-prompt="アプリ一覧">アプリを探す</button>
+			<button type="button" data-agent-prompt="使い方">使い方</button>
+			<button type="button" data-agent-prompt="問い合わせ">問い合わせ</button>
+			<button type="button" data-agent-prompt="起動トラブル">起動トラブル</button>
+			<button type="button" data-agent-prompt="カクイチクンの操作説明">ロボの操作説明</button>
+		</div>
+		<form id="robo-agent-form" novalidate>
+			<label class="sr-only" for="robo-agent-question">アプリ名や困っている操作</label>
+			<input id="robo-agent-question" maxlength="200" autocomplete="off" placeholder="例：組立の日報を開きたい" required>
+			<button type="submit" id="robo-agent-send">案内</button>
+		</form>
+		<%-- 動作の停止設定はキャラクターの表示だけに適用し、業務フォームの送信へ影響させない。 --%>
+		<div class="robo-agent-settings">
+			<button id="platform-robo-motion" type="button" aria-label="カクイチクンの動きを停止"
+				aria-pressed="false" hidden>動きを停止</button>
+			<small>クリックで案内・長押しでつかめます。</small>
+		</div>
+		<a class="agent-link inquiry-context-link" href="<%= ctx %>/inquiry">この画面について問い合わせる</a>
+		<input type="hidden" id="robo-agent-csrf" value="<%= View.h(token) %>">
+		<p id="robo-agent-status" role="status">入力内容はこの画面内で処理します。</p>
+	</dialog>
+</aside>
+<% } %>
+<% if (showCat) { %>
+<%-- 独立した猫。描画部分だけ長押し操作を受け付ける。 --%>
+<div id="workhub-cat" <% if(session.getAttribute("tomcatUser")!=null) { %>data-bond-url="<%=ctx%>/tomcat-bond"<% } %> data-play-url="<%= ctx %>/tomcat-play" class="workhub-cat" role="button" tabindex="0" aria-pressed="false" aria-label="tomcat：長押しでお散歩、クリックまたはEscで終了。Enterで切替、7回連続クリックで遊び場" title="長押しでお散歩・7回連続クリックで遊び場" hidden>
+    <svg class="wh-cat-leash" aria-hidden="true" focusable="false" hidden><path/><circle r="2.5"/></svg>
+    <div class="wh-cat-shadow"></div>
+    <div class="wh-cat-bubble" aria-hidden="true"><code><span class="wh-cat-code-fn">meow</span><span class="wh-cat-code-punct">();</span></code></div>
+    <div class="wh-cat-motion"><svg class="wh-cat-art" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260.162 184.413" width="260.162" height="184.413"><%@ include file="tomcat-art.jspf" %></svg></div>
+</div>
+<% } %>
+<div id="toast" hidden role="status" aria-live="polite" aria-atomic="true">
+	<span id="toast-icon" aria-hidden="true">✓</span>
+	<span id="toast-message"></span>
+	<a id="toast-notices-link" href="<%= ctx %>/announcements" hidden>お知らせを見る</a>
+	<button type="button" id="toast-close" aria-label="通知を閉じる">×</button>
+</div>
+<dialog id="shortcut-help">
+	<h2>デスクトップに追加</h2>
+	<p>登録アイコン付きショートカットの追加用ZIPを取得しました。Windows端末で次の操作を行ってください。</p>
+	<ol>
+		<li>ダウンロードしたZIPを右クリックし、「すべて展開」を選びます。</li>
+		<li>展開したフォルダー内のinstall.cmdをダブルクリックします。</li>
+		<li>Createdと表示されたら、デスクトップのアイコンを確認してください。</li>
+	</ol>
+	<p class="muted">登録アイコンは端末内へ保存されます。追加後は展開フォルダーを削除しても利用できます。アプリ本体はインストールされません。アイコンやURLを変更した場合は再度追加してください。端末のポリシーでツールを実行できない場合は管理者へ確認してください。</p>
+	<button class="button primary" id="close-shortcut" type="button">閉じる</button>
+</dialog>
+</body>
+</html>

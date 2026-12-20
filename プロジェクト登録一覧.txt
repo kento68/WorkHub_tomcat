@@ -1,0 +1,283 @@
+WorkHub 登録プロジェクト一覧
+作成日：2026-11-16
+通常版WorkHubは通常版URL、WorkHub_tomcatはTomcat版URLを使用します。Tomcat版URLのないものは通常版と共用します。
+URLは同じサーバーのルート相対パスです。サーバー名を変えてもそのサーバー内のアプリへ接続します。
+Tomcatへの配置・起動とDB設定は各プロジェクト側で必要です。公開は配置完了を意味しません。
+Web以外の2件も公開し、説明と起動手順を表示します。ブラウザーの起動ボタンは無効です。
+Servers、旧KakuichiHubフォルダーは設定用／旧版のため登録対象外です。
+通常版とTomcat版は同じアプリの1カードにまとめています。
+画面は日本語題名を主見出しにし、footer準拠の題名を併記します。日本語題名はname_jaに保存します。
+
+
+■ DailyMoldingWork Application
+日本語名：成形作業日報
+プロジェクト：dailyMoldingWork
+アプリ区分：業務用
+並び替え用の読み：せいけいさぎょうにっぽう
+ソース：.
+カテゴリ：生産管理
+説明：成形作業の日報入力と作業実績を管理します。手配残の一覧とデータ取り込み機能があります。
+通常版URL：/dailyMoldingWork/Login
+Tomcat版URL：/dailyMoldingWork_tomcat/Login
+利用方法：通常版プロジェクト dailyMoldingWork。Tomcat版プロジェクト dailyMoldingWork_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：3.3.0
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ DailyMoldingWorkG Application
+日本語名：成形作業日報 G版
+プロジェクト：dailyMoldingWorkG
+アプリ区分：業務用
+並び替え用の読み：せいけいさぎょうにっぽう G
+ソース：.
+カテゴリ：生産管理
+説明：成形作業の日報入力、実績分析、手配残と品番マスタを管理します。
+通常版URL：/dailyMoldingWorkG/Login
+Tomcat版URL：/dailyMoldingWorkG_tomcat/Login
+利用方法：通常版プロジェクト dailyMoldingWorkG。Tomcat版プロジェクト dailyMoldingWorkG_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：3.3.0
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ DailyAssemblyWork Application
+日本語名：組立作業日報
+プロジェクト：dailyAssemblyWork
+アプリ区分：業務用
+並び替え用の読み：くみたてさぎょうにっぽう
+ソース：.
+カテゴリ：生産管理
+説明：組立作業の日報と実績を管理します。部品構成・検査設定の管理機能があります。
+通常版URL：/dailyAssemblyWork/Login
+Tomcat版URL：/dailyAssemblyWork_tomcat/Login
+利用方法：通常版プロジェクト dailyAssemblyWork。Tomcat版プロジェクト dailyAssemblyWork_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：1.7.5
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ DailyFinishingWork Application
+日本語名：仕上作業日報
+プロジェクト：dailyFinishingWork
+アプリ区分：業務用
+並び替え用の読み：しあげさぎょうにっぽう
+ソース：.
+カテゴリ：生産管理
+説明：仕上作業の日報と実績を管理します。作業一覧と分析機能があります。
+通常版URL：/dailyFinishingWork/Login
+Tomcat版URL：/dailyFinishingWork_tomcat/Login
+利用方法：通常版プロジェクト dailyFinishingWork。Tomcat版プロジェクト dailyFinishingWork_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：1.4.0
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ IntegratedEdition_DailyMoldingWork Application
+日本語名：成形日報 統合版
+プロジェクト：integratedEdition_dailyMoldingWork
+アプリ区分：業務用
+並び替え用の読み：せいけいにっぽうとうごうばん
+ソース：.
+カテゴリ：生産管理
+説明：成形作業の基本情報、時間帯別作業、実績、手配情報を扱う統合版です。
+通常版URL：/integratedEdition_dailyMoldingWork/Login
+Tomcat版URL：通常版と共用（専用版なし）
+利用方法：通常版プロジェクト integratedEdition_dailyMoldingWork。Tomcat専用版は未作成のため通常版と共用。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：1.0.0
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ MonthlyProductionResults
+日本語名：月次生産実績
+プロジェクト：monthlyProductionResults
+アプリ区分：業務用
+並び替え用の読み：げつじせいさんじっせき
+ソース：.
+カテゴリ：生産管理
+説明：月ごとの生産実績を表示・管理します。
+通常版URL：/monthlyProductionResults/Login
+Tomcat版URL：通常版と共用（専用版なし）
+利用方法：通常版プロジェクト monthlyProductionResults。Tomcat専用版は未作成のため通常版と共用。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：1.0.0
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ QrCodeCameraScan Application
+日本語名：QRコードカメラ読取
+プロジェクト：qrCodeCameraScan
+アプリ区分：業務用
+並び替え用の読み：QRこーどかめらよみとり
+ソース：.
+カテゴリ：業務支援
+説明：カメラでQRコードを読み取り、読み取り記録を管理します。カメラの使用許可が必要です。
+通常版URL：/qrCodeCameraScan/
+Tomcat版URL：/qrCodeCameraScan_tomcat/
+利用方法：通常版プロジェクト qrCodeCameraScan。Tomcat版プロジェクト qrCodeCameraScan_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：3.6.0
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ qrCodeCameraScanResult Application
+日本語名：QRコード読取実績
+プロジェクト：qrCodeCameraScanResult
+アプリ区分：業務用
+並び替え用の読み：QRこーどよみとりじっせき
+ソース：.
+カテゴリ：業務支援
+説明：QRコード読み取り結果と記録を一覧・グラフで確認します。作業者比較機能があります。
+通常版URL：/qrCodeCameraScanResult/Login
+Tomcat版URL：/qrCodeCameraScanResult_tomcat/Login
+利用方法：通常版プロジェクト qrCodeCameraScanResult。Tomcat版プロジェクト qrCodeCameraScanResult_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：3.2.0
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ TotalInventoryFlowManagement Application
+日本語名：総合在庫管理
+プロジェクト：totalInventoryFlowManagement
+アプリ区分：業務用
+並び替え用の読み：そうごうざいこかんり
+ソース：.
+カテゴリ：業務支援
+説明：在庫マスタ、荷札、在庫照会と入出庫履歴を管理します。QRコード出力機能があります。
+通常版URL：/totalInventoryFlowManagement/
+Tomcat版URL：/totalInventoryFlowManagement_tomcat/
+利用方法：通常版プロジェクト totalInventoryFlowManagement。Tomcat版プロジェクト totalInventoryFlowManagement_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：3.0.5
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ 入出庫管理
+プロジェクト：WarehousingManagementSystem
+アプリ区分：業務用
+並び替え用の読み：にゅうしゅっこかんり
+ソース：.
+カテゴリ：業務支援
+説明：CSVファイルの読み込み処理を備えた入出庫管理システムです。
+通常版URL：/WarehousingManagementSystem/Login
+Tomcat版URL：通常版と共用（専用版なし）
+利用方法：通常版プロジェクト WarehousingManagementSystem。Tomcat専用版は未作成のため通常版と共用。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：版数記載なし
+版数の確認元：footerに版数の記載なし
+担当部署・開発担当者：未確認
+
+■ UserMaster Application
+日本語名：ユーザーマスタ
+プロジェクト：userMaster
+アプリ区分：業務用
+並び替え用の読み：ゆーざーますた
+ソース：.
+カテゴリ：人事・労務
+説明：ユーザーID、部署、名前、PIN、権限と有効状態を管理します。各業務アプリの共通ユーザー情報です。
+通常版URL：/userMaster/Login
+Tomcat版URL：/userMaster_tomcat/Login
+利用方法：通常版プロジェクト userMaster。Tomcat版プロジェクト userMaster_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：1.0.0
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ Kakuichi Wiki
+日本語名：社内Wiki
+プロジェクト：kakuichiWiki
+アプリ区分：業務用
+並び替え用の読み：しゃないWiki
+ソース：.
+カテゴリ：情報共有
+説明：業務知識・手順を記事として登録、検索、共有します。カテゴリ、タグ、コメントと履歴を管理します。
+通常版URL：/kakuichiWiki/
+Tomcat版URL：通常版と共用（専用版なし）
+利用方法：通常版プロジェクト kakuichiWiki。Tomcat専用版は未作成のため通常版と共用。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：版数記載なし
+版数の確認元：footerに版数の記載なし
+担当部署・開発担当者：未確認
+
+■ WorkHub
+プロジェクト：WorkHub
+アプリ区分：業務用
+並び替え用の読み：WorkHub
+ソース：.
+カテゴリ：情報共有
+説明：Eclipseの業務プロジェクトを一覧から検索し、通常版・Tomcat版に応じて起動するアプリポータルです。
+通常版URL：/WorkHub/home
+Tomcat版URL：/WorkHub_tomcat/home
+利用方法：通常版プロジェクト WorkHub。Tomcat版プロジェクト WorkHub_tomcat。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：1.7.1
+版数の確認元：src\main\webapp\footer.jsp
+担当部署・開発担当者：未確認
+
+■ どこつぶ
+プロジェクト：docoTsubu
+アプリ区分：学習用
+並び替え用の読み：どこつぶ
+ソース：.
+カテゴリ：その他
+説明：ログイン後につぶやきを投稿・表示する学習用Webアプリです。
+通常版URL：/docoTsubu/Login
+Tomcat版URL：通常版と共用（専用版なし）
+利用方法：通常版プロジェクト docoTsubu。Tomcat専用版は未作成のため通常版と共用。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：版数記載なし
+版数の確認元：footerに版数の記載なし
+担当部署・開発担当者：未確認
+
+■ Servlet XMLサンプル
+プロジェクト：ServletSimpleXML
+アプリ区分：学習用
+並び替え用の読み：Servlet XMLさんぷる
+ソース：.
+カテゴリ：その他
+説明：web.xmlでServletを登録する学習用サンプルです。HelloWorld Servletを表示します。
+通常版URL：/ServletSimpleXML/HelloWorld
+Tomcat版URL：通常版と共用（専用版なし）
+利用方法：通常版プロジェクト ServletSimpleXML。Tomcat専用版は未作成のため通常版と共用。各アプリ側のログインとアクセス権限に従って利用してください。
+表示状態：公開
+バージョン：版数記載なし
+版数の確認元：footerに版数の記載なし
+担当部署・開発担当者：未確認
+
+■ JTable編集サンプル
+プロジェクト：JTableExample
+アプリ区分：デスクトップ
+並び替え用の読み：JTableへんしゅうさんぷる
+ソース：.
+カテゴリ：その他
+説明：Java Swingの編集可能なテーブルを試すデスクトップ用サンプルです。ブラウザーから直接起動するWebアプリではありません。
+通常版URL：Web起動対象外
+Tomcat版URL：Web起動対象外
+利用方法：Eclipseから実行します。起動クラスはEditableJTableExampleです。
+表示状態：公開
+バージョン：版数記載なし
+版数の確認元：footerに版数の記載なし
+担当部署・開発担当者：未確認
+
+■ 画像テンプレート照合
+プロジェクト：TemplateMatchingSystem
+アプリ区分：Python
+並び替え用の読み：がぞうてんぷれーとしょうごう
+ソース：.
+カテゴリ：品質管理
+説明：PythonとOpenCVでカメラ画像を照合するプログラムです。Tkinter画面を使い、カメラ環境の設定が必要です。
+通常版URL：Web起動対象外
+Tomcat版URL：Web起動対象外
+利用方法：PythonでInsulatorDFR5-70204.pyを実行します。カメラ、OpenCV、Tkinter、Pillow等の環境が必要です。
+表示状態：公開
+バージョン：版数記載なし
+版数の確認元：footerに版数の記載なし
+担当部署・開発担当者：未確認
+# productionPlanning（2026-11-24追加）
+# footer表記：ProductionPlanning Application / Ver: 1.8.0
+# 日本語題名：生産計画ｶﾞﾝﾄﾁｬｰﾄ
+# 通常版：/productionPlanning/Login
+# Tomcat版：/productionPlanning_tomcat/Login
+# 区分：業務用 / 対象端末：ﾀﾌﾞﾚｯﾄ/ﾃﾞｽｸﾄｯﾌﾟ / 公開：有効
+# 登録SQL：db/register-production-planning.sql（重複追加しない）

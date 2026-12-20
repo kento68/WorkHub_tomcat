@@ -1,0 +1,21 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- 履歴にはIDだけを保存し、題名・起動フォームは現在公開中のDB情報から生成する。 --%>
+<section class="recent-section" aria-labelledby="recent-heading">
+	<div class="recent-heading">
+		<h2 id="recent-heading">最近使ったアプリ</h2>
+		<button type="button" id="clear-recent" class="button secondary small" hidden>履歴を消去</button>
+	</div>
+	<p class="muted small" id="recent-empty">アプリを開くと、このブラウザーで最近使った5件を表示します。</p>
+	<ul class="recent-apps" id="recent-apps">
+		<% for (var recentApp : (List<Map<String, Object>>) request.getAttribute("recentApps")) {
+			if (!View.canLaunch(recentApp, ctx)) continue; %>
+			<li data-recent-id="<%= recentApp.get("id") %>" hidden>
+				<form method="post" action="<%= ctx %>/launch" target="_blank" rel="noopener">
+					<input type="hidden" name="csrf" value="<%= View.h(token) %>">
+					<input type="hidden" name="id" value="<%= recentApp.get("id") %>">
+					<button type="submit" class="recent-app-button"><%= View.h(View.title(recentApp)) %> ↗</button>
+				</form>
+			</li>
+		<% } %>
+	</ul>
+</section>

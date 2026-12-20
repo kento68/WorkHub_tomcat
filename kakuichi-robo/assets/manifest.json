@@ -1,0 +1,176 @@
+{
+  "version": "1.3.1",
+  "expressions": {
+    "normal": "通常",
+    "smile": "笑顔",
+    "happy": "大喜び",
+    "thinking": "考え中",
+    "worried": "困っている",
+    "surprised": "驚いている",
+    "sorry": "申し訳なさそう",
+    "wink": "ウインク"
+  },
+  "poses": {
+    "normal": "通常",
+    "wave": "手を振る",
+    "bow": "お辞儀",
+    "point": "指差し案内",
+    "explain": "説明",
+    "think": "考える",
+    "cheer": "ガッツポーズ",
+    "sit": "座る",
+    "inspect": "作業・点検",
+    "clap": "拍手"
+  },
+  "views": {
+    "front": "正面",
+    "three-quarter": "斜め向き（暫定）",
+    "side": "側面（暫定）",
+    "back": "背面（暫定）"
+  },
+  "provisionalViews": [
+    "three-quarter",
+    "side",
+    "back"
+  ],
+  "variants": [
+    {
+      "file": "front-normal",
+      "expression": "normal",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "front-smile",
+      "expression": "smile",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "reference",
+      "expression": "wink",
+      "pose": "wave",
+      "view": "front"
+    },
+    {
+      "file": "three-quarter",
+      "expression": "normal",
+      "pose": "normal",
+      "view": "three-quarter"
+    },
+    {
+      "file": "side",
+      "expression": "normal",
+      "pose": "normal",
+      "view": "side"
+    },
+    {
+      "file": "back",
+      "expression": "normal",
+      "pose": "normal",
+      "view": "back"
+    },
+    {
+      "file": "expression-normal",
+      "expression": "normal",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "expression-smile",
+      "expression": "smile",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "expression-happy",
+      "expression": "happy",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "expression-thinking",
+      "expression": "thinking",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "expression-worried",
+      "expression": "worried",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "expression-surprised",
+      "expression": "surprised",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "expression-sorry",
+      "expression": "sorry",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "expression-wink",
+      "expression": "wink",
+      "pose": "normal",
+      "view": "front"
+    },
+    {
+      "file": "pose-wave",
+      "expression": "normal",
+      "pose": "wave",
+      "view": "front"
+    },
+    {
+      "file": "pose-bow",
+      "expression": "sorry",
+      "pose": "bow",
+      "view": "front"
+    },
+    {
+      "file": "pose-point",
+      "expression": "normal",
+      "pose": "point",
+      "view": "front"
+    },
+    {
+      "file": "pose-explain",
+      "expression": "normal",
+      "pose": "explain",
+      "view": "front"
+    },
+    {
+      "file": "pose-think",
+      "expression": "thinking",
+      "pose": "think",
+      "view": "front"
+    },
+    {
+      "file": "pose-cheer",
+      "expression": "happy",
+      "pose": "cheer",
+      "view": "front"
+    },
+    {
+      "file": "pose-sit",
+      "expression": "normal",
+      "pose": "sit",
+      "view": "front"
+    },
+    {
+      "file": "pose-inspect",
+      "expression": "normal",
+      "pose": "inspect",
+      "view": "front"
+    },
+    {
+      "file": "pose-clap",
+      "expression": "happy",
+      "pose": "clap",
+      "view": "front"
+    }
+  ]
+}

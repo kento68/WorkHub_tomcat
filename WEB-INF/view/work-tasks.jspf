@@ -1,0 +1,34 @@
+<%@ page pageEncoding="UTF-8" import="model.WorkTasks" %>
+<%-- 作業目的別の入口。件数・候補は公開済みアプリから求め、非公開アプリを混ぜない。 --%>
+<%
+	var taskMenuApps = (List<Map<String, Object>>) request.getAttribute("taskMenuApps");
+	String selectedWorkTask = String.valueOf(request.getAttribute("task"));
+%>
+<section class="work-tasks" id="work-tasks" aria-labelledby="work-tasks-title">
+	<div class="section-heading">
+		<h2 id="work-tasks-title">作業別メニュー</h2>
+		<a class="back-link" href="<%= ctx %>/apps">すべてのアプリを見る ›</a>
+	</div>
+	<p class="muted small">やりたい作業からアプリを選べます。目的を選ぶと、検索・カテゴリ条件を解除して該当アプリを表示します。</p>
+	<div class="work-task-grid">
+		<%-- 候補が0件の目的はリンクにせず、件数と利用できない状態を明示する。 --%>
+		<%
+			for (var workTask : WorkTasks.items()) {
+				long count = WorkTasks.count(taskMenuApps, workTask);
+		%>
+		<a class="work-task <%= selectedWorkTask.equals(workTask.id()) ? "selected" : "" %>"
+			<% if (count > 0) { %>href="<%= ctx %>/home?task=<%= workTask.id() %>#task-apps"<% } %>
+			aria-disabled="<%= count == 0 %>" <%= count == 0 ? "tabindex=\"-1\"" : "" %>>
+			<svg aria-hidden="true">
+				<use href="<%= ctx %>/images/icons.svg#<%= workTask.icon() %>" />
+			</svg>
+			<span>
+				<strong><%= workTask.title() %></strong>
+				<small><%= workTask.description() %></small>
+			</span>
+			<span class="work-task-count"><%= count %>件</span>
+		</a>
+		<% } %>
+	</div>
+	<p class="small muted">メニューにないアプリは一覧から探せます。メンテナンス状態や各アプリの利用権限は、通常の起動時と同じ条件で確認します。</p>
+</section>

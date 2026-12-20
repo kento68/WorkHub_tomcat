@@ -1,0 +1,9 @@
+<%-- 管理画面の共通ナビゲーション。アクセス時の認証はSecurityFilterで検証する。 --%>
+
+<%@ page pageEncoding="UTF-8" %>
+
+<nav class="admin-tabs" aria-label="管理者メニュー"><a href="<%= ctx %>/admin/dashboard">利用状況</a><a
+		href="<%= ctx %>/admin/apps">アプリ管理</a><a href="<%= ctx %>/admin/categories">カテゴリ管理</a><a
+		href="<%= ctx %>/admin/announcements">お知らせ管理</a><a href="<%= ctx %>/admin/characters" <%= pagePath.equals("/admin/characters") ? "aria-current=\"page\"" : "" %>>キャラクター設定</a>
+    <a href="<%= ctx %>/admin/deployment" <%= pagePath.equals("/admin/deployment") ? "aria-current=\"page\"" : "" %>>配備状態</a>
+</nav>

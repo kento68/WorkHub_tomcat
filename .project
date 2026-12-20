@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<projectDescription>
+    <name>WorkHub_tomcat</name>
+    <comment>Tomcat9 / Java17のWorkHub</comment>
+    <projects/>
+    <buildSpec><buildCommand><name>org.eclipse.jdt.core.javabuilder</name><arguments/></buildCommand></buildSpec>
+    <natures><nature>org.eclipse.jdt.core.javanature</nature><nature>net.sf.eclipse.tomcat.tomcatnature</nature></natures>
+</projectDescription>

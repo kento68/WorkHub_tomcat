@@ -1,0 +1,28 @@
+/* 両ログイン画面で余白を共用する。拡大表示などで収まらない場合は操作欄の下まで移動できる。 */
+.login-screen main {
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    padding: 12px;
+}
+.login-screen .login-panel {
+    width: 100%;
+    max-width: 440px;
+    margin: 0;
+    padding: 24px 32px;
+}
+.login-screen .login-panel h1 { margin: 4px 0 8px; }
+.login-screen .login-panel p { margin: 0; }
+.login-screen .login-panel .eyebrow { margin-top: 8px; }
+.login-screen .login-panel label { display: block; margin: 12px 0; }
+.login-screen .login-panel label input,
+.login-screen .login-panel label select { width: 100%; margin-top: 4px; }
+.login-screen .login-panel .small { margin-top: 10px; line-height: 1.45; }
+.login-screen .login-panel .alert { margin-top: 8px; }
+.login-screen .login-logo { display: block; width: 52px; height: 52px; margin: 0; }
+.login-screen .play-login-art { display: block; width: min(190px, 100%); height: auto; }
+@media (max-height: 650px), (max-width: 480px) {
+    .login-screen .login-panel { padding: 16px 20px; }
+    .login-screen .login-panel label { margin: 8px 0; }
+}

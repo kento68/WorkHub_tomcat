@@ -1,0 +1,363 @@
+/* tomcat 表示スタイル：画面配置・遊具・モーション。セレクターの適用順序を維持する。 */
+/* Apache Tomcatの猫（試作）。業務UIにはポインターイベントを渡す。 */
+.workhub-cat {
+    position: fixed;
+    width: 96px;
+    height: 70px;
+    left: 0;
+    top: 0;
+    z-index: 18;
+    pointer-events: none;
+    user-select: none;
+    --wh-walk-duration: 840ms;
+    --wh-walk-bob: 1.25px;
+    --wh-walk-lean: .65deg;
+    --wh-shadow-scale: .96;
+}
+.workhub-cat[hidden] {
+    display: none!important;
+}
+.workhub-cat * {
+    pointer-events: none;
+}
+.wh-cat-motion {
+    position: absolute;
+    inset: 0;
+    transform-origin: 52% 87%;
+    will-change: transform;
+}
+/* 共通アイコン用svgルールを解除し、公式SVGの塗り色を復元する。 */
+.wh-cat-art {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    object-fit: contain;
+    fill: #000;
+    stroke: none;
+    stroke-width: 0;
+    opacity: 1;
+}
+.wh-cat-shadow {
+    position: absolute;
+    left: 19%;
+    right: 13%;
+    bottom: 3px;
+    height: 7px;
+    background: #55392920;
+    border-radius: 50%;
+    transform-origin: center;
+}
+.workhub-cat[data-action="jump"] .wh-cat-motion {
+    animation: wh-cat-jump .85s ease-in-out both;
+}
+.workhub-cat[data-action="nap"] .wh-cat-motion {
+    transform: translateY(3px);
+}
+.workhub-cat[data-paused="true"] * {
+    animation-play-state: paused!important;
+}
+.robo-agent-settings {
+    flex-wrap: wrap;
+}
+@keyframes wh-cat-jump {
+    0%,100% {
+        transform: translateY(0);
+    }
+    15% {
+        transform: translateY(2px);
+    }
+    48% {
+        transform: translateY(-20px);
+    }
+    85% {
+        transform: translateY(0);
+    }
+}
+@media(prefers-reduced-motion:reduce) {
+    .workhub-cat * {
+        animation: none!important;
+    }
+}
+@media print {
+    .workhub-cat {
+        display: none!important;
+    }
+}
+.workhub-cat[data-action="nap"]::after {
+    content: "Z z";
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: #667085;
+}
+.cat-motion-controls {
+    display: flex;
+    justify-content: flex-end;
+    padding: 4px 16px;
+}
+#workhub-cat-motion[hidden] {
+    display: none!important;
+}
+/* 元の公式輪郭を維持し、移動距離に応じて既存の脚・尾だけを変形する。 */
+.workhub-cat[data-facing="left"] .wh-cat-art > #g10 {
+    transform: scaleX(-1);
+    transform-box: view-box;
+    transform-origin: center;
+}
+/* 歩行中だけ小さな鳴き声を表示。左右の向きに合わせて位置を変更する。 */
+.wh-cat-bubble {
+    position: absolute;
+    left: 50%;
+    top: -20px;
+    z-index: 1;
+    display: none;
+    padding: 3px 6px;
+    border: 1px solid #475569;
+    border-radius: 6px;
+    background: #17212e;
+    color: #dbeafe;
+    font-size: 10px;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px #10182826;
+    translate: -50% 0;
+    box-sizing: border-box;
+    max-width: none;
+}
+.wh-cat-bubble::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    bottom: -4px;
+    width: 6px;
+    height: 6px;
+    background: #17212e;
+    border-right: 1px solid #475569;
+    border-bottom: 1px solid #475569;
+    transform: rotate(45deg);
+}
+.workhub-cat[data-facing="left"] .wh-cat-bubble {
+    left: 50%;
+}
+.workhub-cat[data-facing="left"] .wh-cat-bubble::after {
+    left: 12px;
+    right: auto;
+}
+.workhub-cat[data-action="walk"] .wh-cat-bubble {
+    display: block;
+    animation: wh-cat-meow 1.3s ease-in-out infinite;
+}
+@keyframes wh-cat-meow {
+    0%,100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-1px);
+    }
+}
+/* コードエディター風。外部フォント不要、端末内の等幅フォントを使用。 */
+.wh-cat-bubble code {
+    font-family: Consolas,"Cascadia Mono","Courier New",monospace;
+    font-size: inherit;
+    font-weight: 600;
+    line-height: inherit;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    letter-spacing: 0;
+}
+.wh-cat-code-fn {
+    color: #f9d978;
+}
+.wh-cat-code-obj {
+    color: #8ad6ff;
+}
+.wh-cat-code-punct {
+    color: #e2e8f0;
+}
+.wh-cat-code-str {
+    color: #a6e3a1;
+}
+/* 猫の描画部分だけ操作可能。余白・リード・吹き出しは業務操作を通す。 */
+.workhub-cat .wh-cat-art path,.workhub-cat .wh-cat-art polygon,.workhub-cat .wh-cat-art rect {
+    pointer-events: visiblePainted;
+    cursor: grab;
+    touch-action: none;
+}
+.workhub-cat[data-paused="true"] .wh-cat-art * {
+    pointer-events: none;
+}
+.workhub-cat[data-paused="true"] .wh-cat-bubble {
+    display: none!important;
+}
+.workhub-cat[data-leash="true"] .wh-cat-art * {
+    cursor: grabbing;
+}
+.workhub-cat:focus-visible {
+    outline: 2px solid #64748b;
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+.wh-cat-leash {
+    position: fixed;
+    inset: 0;
+    width: 100vw!important;
+    height: 100vh!important;
+    max-width: none!important;
+    max-height: none!important;
+    overflow: hidden;
+    pointer-events: none!important;
+    z-index: -1;
+    fill: none;
+    stroke: none;
+    opacity: 1;
+}
+.wh-cat-leash[hidden] {
+    display: none!important;
+}
+.wh-cat-leash path {
+    fill: none!important;
+    stroke: #526783!important;
+    stroke-width: 1.7px!important;
+    stroke-linecap: round;
+}
+.wh-cat-leash circle {
+    fill: #526783!important;
+    stroke: #fff!important;
+    stroke-width: 1px!important;
+}
+.workhub-cat[data-action="sniff"] .wh-cat-bubble,.workhub-cat[data-action="pet"] .wh-cat-bubble,.workhub-cat[data-action="pounce"] .wh-cat-bubble,.workhub-cat[data-action="surprise"] .wh-cat-bubble,.workhub-cat[data-action="leashwait"] .wh-cat-bubble {
+    display: block;
+}
+.workhub-cat[data-action="pounce"] .wh-cat-motion {
+    animation: wh-cat-pounce .56s ease-in-out both;
+}
+.workhub-cat[data-action="surprise"] .wh-cat-motion {
+    animation: wh-cat-surprise .42s ease-in-out both;
+}
+.workhub-cat[data-action="pet"] .wh-cat-motion {
+    animation: wh-cat-pet .75s ease-in-out both;
+}
+@keyframes wh-cat-pounce {
+    0%,100% {
+        transform: translateY(0);
+    }
+    20% {
+        transform: translateY(2px) scaleY(.96);
+    }
+    48% {
+        transform: translateY(-13px);
+    }
+    80% {
+        transform: translateY(1px);
+    }
+}
+@keyframes wh-cat-surprise {
+    0%,100% {
+        transform: translateY(0);
+    }
+    35% {
+        transform: translateY(-17px);
+    }
+}
+@keyframes wh-cat-pet {
+    0%,100% {
+        transform: translateY(0);
+    }
+    45% {
+        transform: translateY(2px) scaleY(.97);
+    }
+}
+/* 散歩ペア：リードを手のひらに重ね、クリックを遮らない。 */
+.workhub-cat[data-paired="true"] .wh-cat-leash path {
+    stroke: #526783!important;
+    stroke-width: 2px!important;
+}
+.workhub-cat[data-paired="true"] .wh-cat-leash circle {
+    r: 2px;
+}
+/* 個人別仲良しモーション：元のSVGを維持し、左右の傾きは使わない。 */
+.workhub-cat:is([data-action=greet],[data-action=stretch],[data-action=happy],[data-action=snuggle],[data-action=love]) .wh-cat-bubble {
+    display: block;
+}
+.workhub-cat[data-action=greet] .wh-cat-motion {
+    animation: wh-bond-greet 1s ease-in-out both;
+}
+.workhub-cat[data-action=stretch] .wh-cat-motion {
+    animation: wh-bond-stretch 1.3s ease-in-out both;
+}
+.workhub-cat[data-action=happy] .wh-cat-motion {
+    animation: wh-bond-happy 1s ease-in-out both;
+}
+.workhub-cat[data-action=snuggle] .wh-cat-motion {
+    animation: wh-bond-snuggle 1.4s ease-in-out both;
+}
+.workhub-cat[data-action=love] .wh-cat-motion {
+    animation: wh-bond-love 1.6s ease-in-out both;
+}
+@keyframes wh-bond-greet {
+    0%,100% {
+        transform: translateY(0);
+    }
+    35%,65% {
+        transform: translateY(-3px) scaleY(1.03);
+    }
+}
+@keyframes wh-bond-stretch {
+    0%,100% {
+        transform: scale(1);
+    }
+    40%,65% {
+        transform: scale(1.035,.90) translateY(3px);
+    }
+}
+@keyframes wh-bond-happy {
+    0%,50%,100% {
+        transform: translateY(0);
+    }
+    25%,75% {
+        transform: translateY(-11px);
+    }
+}
+@keyframes wh-bond-snuggle {
+    0%,100% {
+        transform: scale(1);
+    }
+    25%,75% {
+        transform: scale(1.02,.94) translateY(2px);
+    }
+    50% {
+        transform: scale(1,.97);
+    }
+}
+@keyframes wh-bond-love {
+    0%,100% {
+        transform: translateY(0);
+    }
+    20%,60% {
+        transform: translateY(-6px);
+    }
+    40%,80% {
+        transform: scaleY(.95) translateY(2px);
+    }
+}
+.workhub-cat:is([data-action=snuggle],[data-action=love])::after {
+    content: "♥";
+    position: absolute;
+    left: 8px;
+    top: -10px;
+    color: #d85c7b;
+    font-size: 13px;
+    pointer-events: none;
+}
+.workhub-cat[data-action=love]::after {
+    content: "♥ ♥";
+}
+@media(prefers-reduced-motion:reduce) {
+    .workhub-cat * {
+        animation: none!important;
+    }
+}

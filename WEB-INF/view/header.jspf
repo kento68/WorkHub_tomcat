@@ -1,0 +1,181 @@
+<%-- 共通ヘッダー：requestのpageで選択メニューを決め、sessionのadmin・csrfを表示とフォームへ引き継ぐ。 --%>
+
+<%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" import="java.util.*,util.View" %>
+
+<%
+	String ctx = request.getContextPath();
+	String token = String.valueOf(session.getAttribute("csrf"));
+	String pagePath = String.valueOf(request.getAttribute("page"));
+	boolean isAdmin = session.getAttribute("admin") != null;
+    String characterMode = dao.CharacterSettings.DEFAULT;
+    boolean characterSettingsAvailable = true;
+    try {
+        characterMode = dao.CharacterSettings.load();
+    } catch (java.sql.SQLException | RuntimeException e) {
+        // 設定テーブル未作成・接続障害でも業務画面の表示を継続する。
+        characterSettingsAvailable = false;
+        characterMode = ""; // 取得不能時は保存済み設定を推測せず装飾を停止。
+        if ("/admin/characters".equals(pagePath)) application.log("WorkHub: character settings unavailable", e);
+    }
+    boolean showRobo = "robo".equals(characterMode) || "both".equals(characterMode);
+    boolean showCat = "cat".equals(characterMode) || "both".equals(characterMode);
+%>
+
+<!DOCTYPE html>
+<html lang="ja">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width,initial-scale=1">
+		<title>WorkHub | 社内アプリストア</title>
+		<link rel="icon" href="<%= ctx %>/images/logo.svg" type="image/svg+xml">
+		<%-- 追加機能と旧キャッシュの組み合わせによる表示崩れを防ぐため、資材の更新番号を揃える。 --%>
+		<link rel="stylesheet" href="<%= ctx %>/css/hub.css?v=20261126.17">
+		<script src="<%= ctx %>/js/desktop-shortcut.js?v=1.8.1" defer></script>
+		<script src="<%= ctx %>/js/hub.js?v=20261125.1" defer></script>
+		<script src="<%= ctx %>/js/inquiry-report.js?v=1.7.1" defer></script>
+		<%-- 共通キャラクターは画面本体と分離し、ログイン・管理画面でも同じ表示部品を使用する。 --%>
+		<% if (showRobo) { %>
+		<link rel="stylesheet" href="<%= ctx %>/kakuichi-robo/css/kakuichi-robo.css?v=20261126.1">
+		<link rel="stylesheet" href="<%= ctx %>/css/platform-robo.css?v=20261126.1">
+		<script src="<%= ctx %>/kakuichi-robo/js/kakuichi-robo.js?v=20261126.1" defer></script>
+		<script src="<%= ctx %>/js/platform-robo.js?v=20261126.17" defer></script>
+		<script src="<%= ctx %>/js/robo-play.js?v=20261126.17" defer></script>
+		<script src="<%= ctx %>/js/robo-work.js?v=1.7.1" defer></script>
+		<script src="<%= ctx %>/js/robo-agent.js?v=20261126.1" defer></script>
+		<% } %>
+		<% if (showCat) { %>
+		<link rel="stylesheet" href="<%= ctx %>/css/workhub-cat.css?v=1.8.2">
+		<script src="<%= ctx %>/js/tomcat-motion.js?v=1.8.2" defer></script>
+		<script src="<%= ctx %>/js/workhub-cat.js?v=1.8.2" defer></script>
+		<% } %>
+	</head>
+	<body data-context="<%= ctx %>" data-current-app-id="<%= request.getAttribute("app") instanceof Map<?, ?> ? View.h(((Map<?, ?>) request.getAttribute("app")).get("id")) : "" %>" data-error-code="<%= response.getStatus() >= 400 ? response.getStatus() : "" %>"><a class="skip" href="#main">メインコンテンツへ</a>
+
+<%-- 一般利用者の導線と、認証済み管理者だけに表示する管理メニュー。 --%>
+
+		<aside class="sidebar" id="sidebar"><a class="brand" href="<%= ctx %>/home">
+				<img src="<%= ctx %>/images/logo.svg" alt="">
+				<span><strong>WorkHub</strong><small>社内アプリ統合プラットフォーム</small></span>
+			</a>
+			<nav aria-label="メインメニュー">
+				<%-- 目的別の入口を常に見つけられるように、ホーム内の該当位置へ案内する。 --%>
+
+				<a class="nav-item <%= pagePath.equals("/home") ? "active" : "" %>" href="<%= ctx %>/home">
+					<svg>
+						<use href="<%= ctx %>/images/icons.svg#home" />
+					</svg>ホーム
+				</a>
+				<a class="nav-item <%= pagePath.equals("/apps") ? "active" : "" %>" href="<%= ctx %>/apps">
+					<svg>
+						<use href="<%= ctx %>/images/icons.svg#grid" />
+					</svg>アプリ一覧
+				</a>
+				<a class="nav-item <%= request.getAttribute("workTask") != null ? "active" : "" %>" href="<%= ctx %>/home#work-tasks">
+					<svg aria-hidden="true"><use href="<%= ctx %>/images/icons.svg#factory" /></svg>作業別メニュー
+				</a>
+				<a class="nav-item <%= pagePath.equals("/favorites") ? "active" : "" %>" href="<%= ctx %>/favorites">
+					<svg>
+						<use href="<%= ctx %>/images/icons.svg#star" />
+					</svg>お気に入り
+				</a>
+				<a class="nav-item <%= pagePath.equals("/announcements") ? "active" : "" %>" href="<%= ctx %>/announcements">
+					<svg>
+						<use href="<%= ctx %>/images/icons.svg#bell" />
+					</svg>お知らせ <span class="notification-count" data-unread-count hidden>0</span>
+				</a>
+
+				<a class="nav-item <%= pagePath.equals("/guide") ? "active" : "" %>" href="<%= ctx %>/guide">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<circle cx="12" cy="12" r="9" />
+						<path d="M9 9a3 3 0 1 1 5 2c-2 1-2 2-2 3m0 3h.01" />
+					</svg>使い方
+				</a>
+
+								<%
+									if (isAdmin) {
+								%>
+
+				<div class="nav-divider"></div><a class="nav-item <%= pagePath.startsWith("/admin") ? "active" : "" %>"
+					href="<%= ctx %>/admin/dashboard">
+					<svg>
+						<use href="<%= ctx %>/images/icons.svg#settings" />
+					</svg>管理者メニュー
+				</a>
+
+								<%
+									}
+								%>
+
+				<%-- 問い合わせは一般・管理者どちらの表示でも最後の項目にする。 --%>
+				<a class="nav-item <%= pagePath.equals("/inquiry") ? "active" : "" %>" href="<%= ctx %>/inquiry">
+					<svg viewBox="0 0 24 24" aria-hidden="true">
+						<rect x="3" y="5" width="18" height="14" rx="2" />
+						<path d="m3 7 9 6 9-6" />
+					</svg>お問い合わせ
+				</a>
+			</nav>
+			<div class="sidebar-bottom"><span class="status-dot"></span> WORKHUB
+				WORKSPACE<small>社内のつながりを、もっとスムーズに。</small></div>
+		</aside>
+		<div class="workspace">
+			<header class="topbar">
+				<button class="icon-button" id="menu-toggle" type="button" aria-label="メニューを開閉" aria-controls="sidebar"
+					aria-expanded="false">
+					<svg>
+						<use href="<%= ctx %>/images/icons.svg#menu" />
+					</svg>
+				</button><a class="top-title" href="<%= ctx %>/home">WorkHub</a>
+				<div class="top-actions"><a class="icon-button notification-link" href="<%= ctx %>/announcements"
+						aria-label="お知らせ">
+						<svg>
+							<use href="<%= ctx %>/images/icons.svg#bell" />
+						</svg>
+						<span class="notification-count" data-unread-count hidden>0</span>
+					</a><span class="top-separator"></span>
+
+										<%
+											if (isAdmin) {
+										%>
+
+					<span class="user">
+						<svg>
+							<use href="<%= ctx %>/images/icons.svg#users" />
+						</svg><%= View.h(session.getAttribute("admin")) %>
+					</span>
+					<form action="<%= ctx %>/admin/logout" method="post">
+						<input type="hidden" name="csrf" value="<%= View.h(token) %>">
+						<button class="text-button">ログアウト</button>
+					</form>
+
+										<%
+											} else {
+										%>
+
+					<a class="login-link" href="<%= ctx %>/admin/login">管理者ログイン <span
+							aria-hidden="true">↗</span></a>
+
+										<%
+											}
+										%>
+
+				</div>
+			</header>
+			<main id="main">
+
+								<%
+									if (request.getAttribute("error") != null) {
+								%>
+
+				<div class="alert error" role="alert"><%= View.h(request.getAttribute("error")) %></div>
+
+								<%
+									}
+								%>
+
+								<%
+	Object operationNotice = session.getAttribute("operationNotice");
+	if (operationNotice != null) {
+		session.removeAttribute("operationNotice");
+%>
+	<div class="alert success" role="status" data-operation-notice><%= View.h(operationNotice) %></div>
+<% } %>

@@ -1,0 +1,571 @@
+/* 常設キャラクターは前景のフォーム操作を遮らず、案内リンクと動作ボタンだけを操作対象にする。 */
+.platform-robo {
+	position: fixed;
+	right: max(16px, env(safe-area-inset-right));
+	bottom: max(14px, env(safe-area-inset-bottom));
+	width: 128px;
+	z-index: 20;
+	pointer-events: none;
+	text-align: center;
+}
+#platform-robo-character,
+#platform-robo-character > img {
+	display: block;
+	width: 100% !important;
+	height: auto;
+}
+/* 通常表示は透明なキャラクターボタンだけ。操作説明はツールチップと案内内へ置く。 */
+.robo-character-button {
+	display: block;
+	width: 100%;
+	padding: 0;
+	border: 0;
+	border-radius: 18px;
+	background: transparent;
+	line-height: 0;
+	box-shadow: none;
+	pointer-events: auto;
+	cursor: grab;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-touch-callout: none;
+}
+.robo-character-button:focus-visible {
+	outline: 3px solid #1685d5;
+	outline-offset: 2px;
+}
+.platform-robo[data-interaction='grabbed'] .robo-character-button {
+	cursor: grabbing;
+}
+/* ダッシュの座標はJSがフレームごとに制御する。 */
+.platform-robo[data-facing='left'] {
+	--kr-run-lean: -6deg;
+}
+.platform-robo[data-facing='right'] {
+	--kr-run-lean: 6deg;
+}
+.robo-effects {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 19;
+}
+.robo-smoke {
+	position: absolute;
+	width: 32px;
+	height: 26px;
+	border: 2px solid #abc0cd;
+	border-radius: 50%;
+	background: #f3f7fb;
+	box-shadow:
+		8px 4px 0 #d9e3ec,
+		-7px 3px 0 #e9f0f6;
+	opacity: 0;
+	animation: robo-smoke-puff 0.75s ease-out both;
+}
+.robo-smoke::before,
+.robo-smoke::after {
+	content: '';
+	position: absolute;
+	border-radius: 50%;
+	background: inherit;
+	border-top: 2px solid #abc0cd;
+}
+.robo-smoke::before {
+	width: 22px;
+	height: 19px;
+	left: -9px;
+	top: -6px;
+}
+.robo-smoke::after {
+	width: 24px;
+	height: 21px;
+	right: -8px;
+	top: -7px;
+}
+@keyframes robo-smoke-puff {
+	0% {
+		opacity: 0;
+		transform: translate(0, 0) scale(0.25);
+	}
+	15% {
+		opacity: 0.9;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(var(--smoke-drift), -27px) scale(1.7);
+	}
+}
+.robo-agent-settings {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 7px 12px 0;
+}
+.robo-agent-settings button {
+	min-height: 32px;
+	border: 1px solid #c6dbea;
+	border-radius: 15px;
+	background: #fff;
+	color: #315e85;
+	padding: 5px 10px;
+	font-size: 10px;
+}
+.robo-agent-settings small {
+	font-size: 10px;
+	color: #6b8193;
+}
+@media (prefers-reduced-motion: reduce) {
+	.platform-robo {
+		transition: none !important;
+	}
+	.robo-effects {
+		display: none;
+	}
+}
+/* 最下部の内容は常設キャラクターより上までスクロールできる。通知も別の高さに配置する。 */
+body:has(.platform-robo) .page-footer {
+	min-height: 166px;
+	padding-right: 165px;
+}
+body:has(.platform-robo) #toast {
+	bottom: 177px;
+}
+@media (max-width: 600px) {
+	.platform-robo {
+		width: 92px;
+		right: max(8px, env(safe-area-inset-right));
+		bottom: max(8px, env(safe-area-inset-bottom));
+	}
+	body:has(.platform-robo) .page-footer {
+		min-height: 134px;
+		padding-right: 112px;
+	}
+	body:has(.platform-robo) #toast {
+		bottom: 137px;
+	}
+}
+@media print {
+	.platform-robo {
+		display: none;
+	}
+	body:has(.platform-robo) .page-footer {
+		min-height: 0;
+		padding-right: 30px;
+	}
+}
+/* なでる・保存成功の一時エフェクト。会話や入力欄のクリックは受け取らない。 */
+.robo-heart {
+	position: absolute;
+	color: #dc7290;
+	font-size: 19px;
+	font-style: normal;
+	animation: robo-heart-rise 1.2s ease-out both;
+}
+.robo-confetti {
+	position: absolute;
+	width: 6px;
+	height: 10px;
+	border-radius: 1px;
+	animation: robo-confetti-fall 1.2s ease-out both;
+}
+.platform-robo[data-interaction='sleeping']::after {
+	content: 'Z z';
+	position: absolute;
+	right: 5px;
+	top: 4px;
+	color: #557d9c;
+	font-size: 15px;
+	font-weight: 700;
+	animation: robo-snooze 2.8s ease-in-out infinite;
+}
+@keyframes robo-heart-rise {
+	0% {
+		opacity: 0;
+		transform: translate(0, 0) scale(0.5);
+	}
+	15% {
+		opacity: 0.9;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(var(--particle-x), -55px) scale(1.25);
+	}
+}
+@keyframes robo-confetti-fall {
+	0% {
+		opacity: 0;
+		transform: translate(0, -12px) rotate(0);
+	}
+	15% {
+		opacity: 1;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(var(--particle-x), 55px) rotate(260deg);
+	}
+}
+@keyframes robo-snooze {
+	0%,
+	100% {
+		transform: translateY(0);
+		opacity: 0.4;
+	}
+	50% {
+		transform: translateY(-7px);
+		opacity: 1;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.platform-robo::after {
+		animation: none !important;
+	}
+}
+/* 非モーダルの吹き出し。親ロボの相対位置に置き、開いている間だけ前面で操作を受け取る。 */
+.platform-robo:has(#robo-agent[open]) {
+	z-index: 45;
+}
+#robo-agent {
+	position: absolute;
+	inset: auto;
+	margin: 0;
+	padding: 0;
+	width: min(390px, calc(100vw - 24px));
+	max-width: none;
+	height: min(550px, calc(100dvh - 24px));
+	max-height: none;
+	overflow: visible;
+	border: 1px solid #c9deee;
+	border-radius: 22px;
+	background: #f4f8fd;
+	box-shadow: 0 14px 50px #173b6933;
+	z-index: 45;
+	color: #163650;
+	pointer-events: auto;
+	text-align: left;
+}
+#robo-agent[open] {
+	display: flex;
+	flex-direction: column;
+}
+/* 吹き出しのしっぽは常にキャラクター側へ向ける。狭い画面で重なる場合は省略する。 */
+#robo-agent::after {
+	content: '';
+	position: absolute;
+	width: 18px;
+	height: 18px;
+	border: 1px solid #c9deee;
+	background: #f4f8fd;
+	transform: rotate(45deg);
+	pointer-events: none;
+}
+#robo-agent[data-tail='right']::after {
+	right: -10px;
+	top: calc(var(--agent-tail-y) - 9px);
+	border-left: 0;
+	border-bottom: 0;
+}
+#robo-agent[data-tail='left']::after {
+	left: -10px;
+	top: calc(var(--agent-tail-y) - 9px);
+	border-top: 0;
+	border-right: 0;
+}
+#robo-agent[data-tail='bottom']::after {
+	bottom: -10px;
+	left: calc(var(--agent-tail-x) - 9px);
+	border-top: 0;
+	border-left: 0;
+}
+#robo-agent[data-tail='top']::after {
+	top: -10px;
+	left: calc(var(--agent-tail-x) - 9px);
+	border-bottom: 0;
+	border-right: 0;
+	background: #17426a;
+}
+#robo-agent[data-tail='none']::after {
+	display: none;
+}
+/* 案内の入力欄と一時通知を重ねない。短い横向き画面では案内の右側へ通知を寄せる。 */
+body:has(#robo-agent[open]) #toast {
+	top: 82px;
+	bottom: auto;
+}
+.robo-agent-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 15px 16px;
+	background: #17426a;
+	color: #fff;
+	border-radius: 21px 21px 0 0;
+	flex-shrink: 0;
+}
+.robo-agent-header strong {
+	font-size: 14px;
+}
+.robo-agent-header small {
+	display: block;
+	font-size: 10px;
+	opacity: 0.85;
+	margin-top: 4px;
+}
+#robo-agent-close {
+	width: 40px;
+	height: 40px;
+	border-radius: 8px;
+	color: white;
+	background: #ffffff18;
+	font-size: 25px;
+	flex-shrink: 0;
+}
+#robo-agent-log {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 14px;
+	overscroll-behavior: contain;
+}
+.agent-message {
+	margin: 0 18px 13px 0;
+	padding: 12px;
+	border: 1px solid #dde8f2;
+	background: white;
+	border-radius: 12px 12px 12px 3px;
+	font-size: 12px;
+	line-height: 1.8;
+	overflow-wrap: anywhere;
+}
+.agent-message strong {
+	font-size: 10px;
+	color: #38658b;
+}
+.agent-message > p {
+	margin: 5px 0;
+	white-space: pre-wrap;
+}
+.agent-message.mine {
+	margin: 0 0 13px 36px;
+	background: #e3f0ff;
+	border-radius: 12px 12px 3px 12px;
+}
+.agent-link {
+	display: inline-flex;
+	align-items: center;
+	min-height: 34px;
+	margin: 4px 7px 0 0;
+	color: #056ac0;
+	text-decoration: underline;
+}
+.agent-app {
+	border-top: 1px solid #e1eaf4;
+	padding: 10px 0;
+	margin-top: 8px;
+}
+.agent-app h3 {
+	font-size: 13px;
+	margin: 0;
+}
+.agent-app p {
+	font-size: 11px;
+	color: #526c82;
+	margin: 6px 0;
+}
+.agent-app form {
+	display: inline-block;
+	margin: 4px 0 0;
+}
+.agent-app button {
+	min-height: 36px;
+	padding: 7px 14px;
+	border-radius: 7px;
+	background: #056ac0;
+	color: white;
+	font-weight: 700;
+}
+.agent-app small {
+	display: block;
+	margin-top: 7px;
+	color: #6c7d90;
+}
+.agent-more {
+	padding: 8px 12px;
+	border: 1px solid #cbddeb;
+	background: #eef6ff;
+	color: #17619b;
+	border-radius: 8px;
+}
+.robo-agent-shortcuts {
+	display: flex;
+	gap: 6px;
+	padding: 8px 12px;
+	flex-wrap: wrap;
+	border-top: 1px solid #e1eaf4;
+	flex-shrink: 0;
+}
+.robo-agent-shortcuts button {
+	min-height: 34px;
+	font-size: 11px;
+	padding: 6px 10px;
+	border-radius: 18px;
+	color: #2b628e;
+	border: 1px solid #c8ddee;
+	background: white;
+}
+#robo-agent-form {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 0 12px;
+	flex-shrink: 0;
+}
+#robo-agent-question {
+	flex: 1;
+	min-width: 0;
+	width: 0;
+	height: 42px;
+	padding: 8px 10px;
+	font-size: 13px;
+	background: white;
+}
+#robo-agent-send {
+	min-height: 42px;
+	padding: 8px 14px;
+	border-radius: 8px;
+	background: #086fbd;
+	color: white;
+	flex-shrink: 0;
+}
+#robo-agent-send:disabled {
+	opacity: 0.5;
+	cursor: wait;
+}
+#robo-agent-status {
+	font-size: 10px;
+	padding: 7px 12px 9px;
+	margin: 0;
+	color: #657e94;
+	line-height: 1.6;
+	flex-shrink: 0;
+}
+#robo-agent .sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+@media (max-width: 600px) {
+	.robo-agent-header {
+		padding: 10px 12px;
+	}
+	#robo-agent-question {
+		font-size: 16px;
+	}
+}
+@media (max-height: 500px) {
+	body:has(#robo-agent[open]) #toast {
+		top: 8px;
+		left: auto;
+		right: 8px;
+		max-width: 130px;
+		transform: none;
+		padding: 8px;
+	}
+}
+@media print {
+	#robo-agent {
+		display: none !important;
+	}
+}
+/* 保存項目を囲み、接続確認と停止理由を管理者が見落とさないようにする。 */
+.service-settings {
+	margin: 18px 0;
+	padding: 18px;
+	border: 1px solid #ccddea;
+	border-radius: 14px;
+	min-width: 0;
+}
+.service-settings legend {
+	padding: 0 8px;
+	font-weight: 700;
+}
+#connection-check-result,
+.inquiry-context {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	font: inherit;
+	font-size: 13px;
+}
+.maintenance-notice {
+	padding: 10px 12px;
+	border: 1px solid #e8ce91;
+	border-radius: 10px;
+	background: #fff7df;
+	color: #735118;
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+/* 案内は本人のクリックを代行しない。強調枠と説明だけを追加する。 */
+.robo-guide-target {
+	outline: 3px solid #1685d5 !important;
+	outline-offset: 4px;
+	box-shadow: 0 0 0 7px #1685d51c !important;
+	scroll-margin: 100px;
+}
+#robo-tour {
+	position: fixed;
+	z-index: 70;
+	padding: 16px;
+	border: 1px solid #a9cfea;
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 10px 35px #173b6933;
+	max-height: calc(100dvh - 24px);
+	overflow-y: auto;
+	color: #163650;
+}
+#robo-tour p {
+	font-size: 13px;
+	line-height: 1.8;
+}
+#robo-tour div {
+	display: flex;
+	gap: 8px;
+}
+#robo-tour button {
+	min-height: 36px;
+	padding: 6px 14px;
+	border-radius: 8px;
+	background: #e9f3ff;
+	color: #175b92;
+}
+#robo-tour button:disabled {
+	opacity: 0.45;
+}
+.inquiry-context-link {
+	margin: 3px 12px;
+	font-size: 11px;
+	flex-shrink: 0;
+}
+@media print {
+	#robo-tour {
+		display: none !important;
+	}
+}
+
+/* 自律歩行の進行方向。画像・文字・ロゴの左右反転はしない。 */
+.platform-robo[data-roaming='walking'] #platform-robo-character {
+ transform: rotate(var(--kr-run-lean, 0deg));
+ transform-origin: 50% 88%;
+}
+@media (prefers-reduced-motion: reduce) {
+ .platform-robo[data-roaming] #platform-robo-character { transform: none; }
+}

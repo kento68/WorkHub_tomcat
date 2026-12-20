@@ -1,0 +1,171 @@
+<%-- 一覧：Servletから渡されたapps・categoriesと検索条件を表示し、検索フォームをGETで送信する。 --%>
+
+<%@ page pageEncoding="UTF-8" %>
+
+<%
+	List<Map<String, Object>> apps = (List<Map<String, Object>>) request.getAttribute("apps");
+	List<Map<String, Object>> cats = (List<Map<String, Object>>) request.getAttribute("categories");
+	long selectedCategory = (Long) request.getAttribute("category");
+	String search = String.valueOf(request.getAttribute("q"));
+	String sort = String.valueOf(request.getAttribute("sort"));
+	String catalogPath = pagePath.equals("/favorites") ? "/favorites" : pagePath.equals("/home") ? "/home" : "/apps";
+%>
+
+<%-- 検索はGETで送信し、画面更新・カテゴリ変更・並べ替え時も条件を保持する。 --%>
+
+<div id="task-apps">
+	<% var activeWorkTask = (model.WorkTasks.Item) request.getAttribute("workTask");
+		if (activeWorkTask != null) { %>
+	<div class="work-task-summary" role="status"><strong><%= View.h(activeWorkTask.title()) %></strong><span>検索・カテゴリ条件は、この作業の候補に追加して絞り込みます。</span><a href="<%= ctx %><%= catalogPath %>">作業の絞り込みを解除</a></div>
+	<% } %>
+</div>
+<form class="catalog-search" method="get" action="<%= ctx + catalogPath %>" id="search-form">
+	<div class="search-bar">
+		<svg>
+			<use href="<%= ctx %>/images/icons.svg#search" />
+		</svg>
+		<input type="search" name="q" value="<%= View.h(search) %>" maxlength="100" data-normalize aria-label="アプリを検索"
+			placeholder="アプリを検索（アプリ名・説明・カテゴリ）">
+		<button type="submit">検索</button>
+	</div>
+	<label>対象端末 <select name="device">
+		<% for (String device : model.Application.DEVICES) { %>
+		<option value="<%= device %>" <%= device.equals(request.getAttribute("device")) ? "selected" : "" %>><%= "all".equals(device) ? "すべての端末" : View.deviceLabel(device) %></option>
+		<% } %></select></label>
+	<input type="hidden" name="task" value="<%= View.h(request.getAttribute("task")) %>">
+	<input type="hidden" name="category" id="category-value" value="<%= selectedCategory %>">
+	<input type="hidden" name="sort" id="sort-value" value="<%= View.h(sort) %>">
+	<div class="category-filters" role="group" aria-label="カテゴリ">
+		<button type="button" data-category="0" class="chip <%= selectedCategory == 0 ? "selected" : "" %>">すべて</button>
+
+				<%
+					for (var c : cats) {
+				%>
+
+		<button type="button" data-category="<%= c.get("id") %>" class="chip <%= c.get("id").toString().equals(String.valueOf(selectedCategory)) ? "selected" : "" %>">
+			<svg>
+				<use href="<%= ctx %>/images/icons.svg#<%= View.icon(c.get("name")) %>" />
+			</svg><%= View.h(c.get("name")) %>
+		</button>
+
+				<%
+					}
+				%>
+
+	</div>
+</form>
+<div class="section-heading">
+	<h2>
+		<svg>
+			<use href="<%= ctx %>/images/icons.svg#grid" />
+		</svg><%= pagePath.equals("/favorites") ? "お気に入り" : "アプリ一覧" %> <span id="app-count">（<%= apps.size() %>件）</span>
+	</h2>
+	<div class="list-controls">
+		<label for="sort">並び替え：</label>
+		<select id="sort">
+			<option value="name" <%= sort.equals("name") ? "selected" : "" %>>名称（A～Z・あいうえお順）</option>
+			<option value="manual" <%= sort.equals("manual") ? "selected" : "" %>>管理者指定順</option>
+			<option value="updated" <%= sort.equals("updated") ? "selected" : "" %>>更新日時</option>
+		</select>
+		<div class="view-toggle">
+			<button type="button" id="grid-view" class="selected" aria-label="カード表示" aria-pressed="true">
+				<svg>
+					<use href="<%= ctx %>/images/icons.svg#grid" />
+				</svg>
+			</button>
+			<button type="button" id="list-view" aria-label="リスト表示" aria-pressed="false">
+				<svg>
+					<use href="<%= ctx %>/images/icons.svg#list" />
+				</svg>
+			</button>
+		</div>
+	</div>
+</div>
+<section class="app-grid" id="app-grid" data-favorites-only="<%= pagePath.equals("/favorites") %>" aria-label="アプリ一覧">
+
+		<%
+			for (var a : apps) {
+				String aid = View.s(a, "id");
+				String color = View.s(a, "color");
+			boolean canLaunch = View.canLaunch(a, ctx);
+		%>
+
+	<article class="app-card" data-app-id="<%= aid %>">
+		<div class="card-top">
+			<div class="app-icon <%= View.h(color) %>">
+
+								<%
+									if (a.get("icon_id") != null) {
+								%>
+
+				<img src="<%= ctx %>/image?id=<%= a.get("icon_id") %>" alt="">
+
+								<%
+									} else {
+								%>
+
+				<svg>
+					<use href="<%= ctx %>/images/icons.svg#<%= View.icon(a.get("category_name")) %>" />
+				</svg>
+
+								<%
+									}
+								%>
+
+			</div>
+			<div class="card-copy">
+				<span class="badge"><%= View.deviceLabel(a.get("device_target")) %></span>
+				<span class="app-kind" data-kind="<%= View.h(a.getOrDefault("app_kind", "business")) %>"><%= View.kindLabel(a.get("app_kind")) %></span>
+				<h3><a href="<%= ctx %>/app?id=<%= aid %>" title="<%= View.h(View.title(a)) %>"><%= View.h(View.title(a)) %></a></h3>
+				<div class="footer-app-name" title="<%= View.h(a.get("name")) %>"><%= !View.title(a).equals(View.s(a, "name")) ? View.h(a.get("name")) : "" %></div>
+				<p><%= View.h(a.get("description")) %></p>
+			</div>
+			<button type="button" class="favorite" data-favorite="<%= aid %>"
+				aria-label="<%= View.h(View.title(a)) %>をお気に入りに登録" aria-pressed="false">
+				<svg>
+					<use href="<%= ctx %>/images/icons.svg#star" />
+				</svg>
+			</button>
+		</div>
+		<% if (!View.maintenanceLabel(a).isBlank()) { %><p class="maintenance-notice" role="note"><%= View.h(View.maintenanceLabel(a)) %></p><% } %>
+<div class="card-bottom"><span class="badge"><%= View.h(a.get("category_name")) %></span><span class="version"><%= View.h(View.versionLabel(a.get("version"))) %></span>
+			<% if (canLaunch) { %>
+			<form method="post" action="<%= ctx %>/launch" target="_blank" rel="noopener">
+				<input type="hidden" name="csrf" value="<%= View.h(token) %>">
+				<input type="hidden" name="id" value="<%= aid %>">
+				<button class="button primary">開く <svg>
+						<use href="<%= ctx %>/images/icons.svg#external" />
+					</svg>
+				</button>
+			</form>
+			<% } else { %>
+			<button class="button secondary" disabled><%= View.yes(a.get("maintenance_active")) ? "メンテナンス中" : "Web起動対象外" %></button>
+			<% } %>
+		</div>
+		<div class="card-secondary"><% if (canLaunch) { %><a class="shortcut" href="<%= ctx %>/shortcut?id=<%= aid %>">
+				<svg>
+					<use href="<%= ctx %>/images/icons.svg#download" />
+				</svg>デスクトップに追加
+			</a><% } %><a href="<%= ctx %>/app?id=<%= aid %>">詳細を見る <span aria-hidden="true">›</span></a>
+		</div>
+	</article>
+
+		<%
+			}
+		%>
+
+</section>
+<div class="empty-state" id="empty-state" <%= apps.isEmpty() ? "" : "hidden" %>>
+	<svg>
+		<use href="<%= ctx %>/images/icons.svg#grid" />
+	</svg>
+	<h3>表示するアプリがありません</h3>
+	<p>検索条件を変更するか、アプリ一覧でお気に入りを登録してください。
+		<br>初期設定時は管理者がアプリのURLを確認して公開してください。
+	</p>
+</div>
+<p class="catalog-note">
+	<svg>
+		<use href="<%= ctx %>/images/icons.svg#shield" />
+	</svg>社内ネットワークからご利用ください。各アプリの利用権限は、アプリ側の設定に従います。
+</p>
